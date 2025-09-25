@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect } from "react"; 
 import { Container, Row, Col } from "react-bootstrap";
-import headerImg from "../assets/img/header-img.svg";
+import headerImg from "../assets/img/file.svg";
 import { ArrowRightCircle } from 'react-bootstrap-icons';
 import 'animate.css';
 import TrackVisibility from 'react-on-screen';
@@ -11,7 +11,7 @@ export const Banner = () => {
   const [text, setText] = useState('');
   const [delta, setDelta] = useState(300 - Math.random() * 100);
   const [index, setIndex] = useState(1);
-  const toRotate = [ "Web Developer", "Web Designer", "Team Leader" ];
+  const toRotate = [ "Web developer" ];
   const period = 2000;
 
   useEffect(() => {
@@ -20,12 +20,14 @@ export const Banner = () => {
     }, delta);
 
     return () => { clearInterval(ticker) };
-  }, [text])
+  }, [text]);
 
   const tick = () => {
     let i = loopNum % toRotate.length;
     let fullText = toRotate[i];
-    let updatedText = isDeleting ? fullText.substring(0, text.length - 1) : fullText.substring(0, text.length + 1);
+    let updatedText = isDeleting 
+      ? fullText.substring(0, text.length - 1) 
+      : fullText.substring(0, text.length + 1);
 
     setText(updatedText);
 
@@ -50,27 +52,44 @@ export const Banner = () => {
   return (
     <section className="banner" id="home">
       <Container>
-        <Row className="aligh-items-center">
+        <Row className="align-items-center">
           <Col xs={12} md={6} xl={7}>
             <TrackVisibility>
               {({ isVisible }) =>
               <div className={isVisible ? "animate__animated animate__fadeIn" : ""}>
-                <span className="tagline">Welcome to my Portfolio</span>
-                <h1>{`Hi! I'm Odina`} <span className="txt-rotate" dataPeriod="1000" data-rotate='[ "Web Developer", "Web Designer", "Team Leder" ]'><span className="wrap">{text}</span></span></h1>
-                <p>My fullname is Saidnazarova Odinanabonu. I'm 15 years old. I study 249-school in 10th grade.I am a front-end web developer. I can make the website more, more interactive with web animation
-           I study at Web Brain Academy group G5. When I first came to web brain, I had no knowledge of programming.
-           But now with the help of strong aspirations and teachers, my level of knowledge has greatly increased and I can freely create web site views that are used in our daily lives
-        </p>
-                  <button onClick={() => console.log('connect')}>Let’s Connect <ArrowRightCircle size={25} /></button>
+                <span className="tagline">Bienvenue sur mon Portfolio</span>
+                <h1>{`Ramy `} 
+                  <span className="txt-rotate" dataPeriod="1000" data-rotate='[ "Web Developer"]'>
+                    <span className="wrap">{text}</span>
+                  </span>
+                </h1>
+                <p>
+                  Passionné de nouvelles technologies, je suis un éternel apprenant qui vois en chaque défi une opportunité d'innovation.
+                </p>
+                <a href="#connect">
+                  <button>
+                    Discutons de vos besoins 📧 <ArrowRightCircle size={25} />
+                  </button>
+                </a>
               </div>}
             </TrackVisibility>
           </Col>
           <Col xs={12} md={6} xl={5}>
             <TrackVisibility>
               {({ isVisible }) =>
-                <div className={isVisible ? "animate__animated animate__zoomIn" : ""}>
-                  <img src={headerImg} alt="Header Img"/>
-                </div>}
+                <img 
+                  src={headerImg} 
+                  alt="Header Img"
+                  className={isVisible ? "animate__animated animate__zoomIn" : ""}
+                  style={{
+                    position: "relative",
+                    right: "-8vw",  // décale l'image vers la droite
+                    width: "120%",    // agrandit l'image
+                    maxWidth: "150%", // limite pour ne pas déborder trop
+                    height: "auto"
+                  }}
+                />
+              }
             </TrackVisibility>
           </Col>
         </Row>
