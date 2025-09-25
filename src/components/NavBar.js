@@ -48,7 +48,7 @@ export const NavBar = () => {
             </Nav>
             <span className="navbar-text">
               <div className="social-icon">
-                <a href="https://linkedin.com/in/ramy-ç-255803342" target="_blank"><img src={navIcon1} alt="" /></a>
+                <a href="https://www.linkedin.com/in/ramy-cr" target="_blank"><img src={navIcon1} alt="" /></a>
                 <a href="https://github.com/Ramy-Ch" target="_blank"><img src={navIcon2} alt="" /></a>
               </div>
               <HashLink to='#connect'>
